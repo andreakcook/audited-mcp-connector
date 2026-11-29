@@ -1,0 +1,27 @@
+{
+  "name": "audited-mcp-connector",
+  "version": "1.0.0",
+  "description": "MCP server that lets an AI agent post to an accounting system through a preview, confirm-token, re-check and audit-log flow. Tested against the QuickBooks Online sandbox API.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "mcp": "node src/mcp-server.js",
+    "test": "node tests/write-guards.test.js",
+    "test:sandbox": "node tests/sandbox.live.js",
+    "enter-keys": "node tools/enter-keys.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "intuit-oauth": "^4.0.0",
+    "node-quickbooks": "^2.0.34",
+    "zod": "^3.23.8"
+  },
+  "license": "UNLICENSED",
+  "author": "Andrea K. Cook",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+tokens*.json
+.env
+.env.*
+!.env.example
+config-*.env
+logs/
+*.jsonl
+.DS_Store
+.vscode/
+.idea/
+coverage/
+.pytest_cache/
