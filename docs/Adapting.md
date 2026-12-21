@@ -9,7 +9,7 @@ Preview:
 2. Apply policy. Every rejection happens here, before a token exists.
 3. Build the exact payload that would post.
 4. Store it in an in-memory map under a random 32 character hex token with a creation time.
-5. Return `ready`, the token, and a preview a bookkeeper can read. Nothing is written.
+5. Return `ready`, the token, and a preview the person approving it can read. Nothing is written.
 
 Record:
 1. Unknown token is an error. A token older than 10 minutes is deleted and is an error.

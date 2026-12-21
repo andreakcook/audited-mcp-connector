@@ -4,7 +4,7 @@ Each decision names what the code does today, what it was weighed against, and t
 
 ## 1. Every write is two tools
 
-Chose a `preview_*` tool that never writes plus a `record_*` tool that only accepts a token from that preview, over a single tool that posts on the first call, because the person needs to see the exact entry (customer, amount, balance after, deposit account) before anything reaches the books. The tool descriptions in `src/mcp-server.js` tell the client to show the preview and wait for a yes. Cost we accepted: two calls per write, and the server cannot force the client to actually show the preview to a person; it can only refuse writes that skip the preview.
+Chose a `preview_*` tool that never writes plus a `record_*` tool that only accepts a token from that preview, over a single tool that posts on the first call, because the person needs to see the exact entry (customer, amount, balance after, deposit account) before anything is recorded. The tool descriptions in `src/mcp-server.js` tell the client to show the preview and wait for a yes. Cost we accepted: two calls per write, and the server cannot force the client to actually show the preview to a person; it can only refuse writes that skip the preview.
 
 ## 2. Tokens are single use, burned before the write, and kept in memory
 

@@ -1,8 +1,8 @@
-![Audited MCP Connector: how do you let an AI agent post to the books without trusting it blindly?](docs/images/banner.png)
+![Audited MCP Connector: how do you let an AI agent record payments and invoices without trusting it blindly?](docs/images/banner.png)
 
 ![CI](https://github.com/andreakcook/audited-mcp-connector/actions/workflows/ci.yml/badge.svg) ![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey.svg)
 
-**How do you let an AI agent post to the books without trusting it blindly?**
+**How do you let an AI agent record payments and invoices without trusting it blindly?**
 
 <!-- portfolio:glance -->
 **At a glance**
@@ -14,7 +14,7 @@
 
 ## The problem and how we found it
 
-**The pain.** The person who records payments is careful for good reason, and an AI agent that posts to the books has to earn that same trust.
+**The pain.** The person who records payments is careful for good reason, and an AI agent doing that work has to earn that same trust.
 
 **The discovery question that surfaces it.** "Right now, when a payment gets recorded, who checks it, and how would you know it was right?"
 
@@ -33,7 +33,7 @@ This repo is a working answer: a Node [MCP](https://modelcontextprotocol.io) ser
 ![How it works: preview, confirm token, re-check balance, write and audit log](docs/images/loop.png)
 
 1. **Preview.** The first tool never writes. It looks up the invoice, applies policy and rejects early (overpayments and already-paid invoices never get a token), and stores the payload under a random token.
-2. **Confirm token.** A person reviews the preview, written for a bookkeeper to read, and says yes. The second tool needs that token as proof.
+2. **Confirm token.** The person who approves it reads the preview, in plain terms, and says yes. The second tool needs that token as proof.
 3. **Re-check balance.** The token is burned (single use, 10 minute expiry), the invoice is read again, and if the balance moved, nothing posts.
 4. **Write + audit log.** The write names the person who approved the preview (`approved_by`, required). The entry posts, and every posted write and every failed post is appended to the audit log with that name. Refused attempts (expired token, changed balance) are rejected before posting and are not logged.
 
@@ -64,7 +64,7 @@ Agent                 Connector                        Accounting API
 
 ## Design decisions
 
-- **Preview, then confirm.** No tool posts directly. The preview is written for a bookkeeper to read.
+- **Preview, then confirm.** No tool posts directly. The preview is written for the person who approves it.
 - **Single-use token, 10 minute expiry.** The token is burned before the write, even if the write fails.
 - **Balance re-check.** If the invoice changed between preview and confirm, nothing posts.
 - **Policy rejections happen at preview.** Overpayments and already-paid invoices never get a token.
@@ -117,7 +117,7 @@ See [docs/Adapting.md](docs/Adapting.md) for the write pattern step by step and 
 - Pending tokens live in memory; restarting the server discards them.
 - No delete, void or edit tools. No bill or journal entry writes.
 - No document intake or extraction.
-- This public copy is adapted from a connector in daily use on a firm's own books, including its write tools. That server stays private and is not in this repo.
+- This public copy is adapted from a connector in daily use on a firm's own financials, including its write tools. That server stays private and is not in this repo.
 - Not tested against a production company by this public copy, and not a substitute for your own review of policy defaults and dependency advisories (`npm audit` reports issues in transitive packages).
 
 ---
