@@ -9,18 +9,16 @@
 
 **Stack:** Node · MCP · Claude  
 **Tests:** 12 passing  
-**More builds:** [andreakcook.github.io](https://andreakcook.github.io)
+**More solutions:** [andreakcook.github.io](https://andreakcook.github.io)
 <!-- /portfolio:glance -->
 
-## The problem and how we found it
+## The problem
 
-**The pain.** The person who records payments is careful for good reason, and an AI agent doing that work has to earn that same trust.
+**What happens today.** The person who records payments is careful for good reason, and an AI agent doing that work has to earn that same trust.
 
-**The discovery question that surfaces it.** "Right now, when a payment gets recorded, who checks it, and how would you know it was right?"
+**The question to ask.** "Right now, when a payment gets recorded, who checks it, and how would you know it was right?"
 
-**The answer, in one line.** An MCP server where every write is a preview, a person's yes, a fresh balance check and an audit line naming who approved it.
-
-The longer version:
+**What this does about it.** An MCP server where every write is a preview, a person's yes, a fresh balance check and an audit line naming who approved it.
 
 Any company that records customer payments and invoices has someone careful doing it, and that care is what an AI agent has to earn. An agent can misread an invoice number, act on a stale balance, or repeat a call, and in a financial system each of those becomes a wrong entry. The goal is to keep the speed of an agent while keeping a person's approval, and a record of what happened, on every write.
 
